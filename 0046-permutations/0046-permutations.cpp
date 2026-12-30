@@ -1,36 +1,26 @@
 class Solution {
-    private:
-    void solve(vector<vector<int>> &ans , vector<int> &output , vector<bool> &used , vector<int> &num ){
-        //base caseee
-        if(output.size() == num.size()){
-            ans.push_back(output);
-            return;
+    private :
+    void solve( vector<vector<int>> &ans , int index , vector<int> &nums){
+        //base case
+        if(index >= nums.size()){
+            ans.push_back(nums);
+            return ;
         }
-   for(int i=0 ; i<num.size() ; i++){
-    if(used[i]){
-        continue;
+
+        for(int j=index ; j< nums.size() ; j++){
+            swap(nums[j],nums[index]);
+            solve(ans , index+1 , nums);
+            //backtarcking sab sahi krna
+             swap(nums[j],nums[index]);
+        }
     }
-    
-    used[i]=true;
-     output.push_back(num[i]);
 
-            solve(ans, output, used, num);
-
-            output.pop_back();  
-            used[i] = false;
-        
-   }
-
-        }
 public:
     vector<vector<int>> permute(vector<int>& nums) {
         vector<vector<int>> ans;
-        vector<int> output;
-    
+        int index=0;
 
-    vector<bool> used(nums.size(),false);   //bool vector banao nums size ka or sabko false kardo
-
-        solve(ans , output , used , nums);
+        solve(ans,index , nums);
         return ans;
     }
 };
